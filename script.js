@@ -115,7 +115,8 @@
     if (reduce) {
       tw.textContent = words[0];
     } else {
-      let w = 0, c = 0, del = false;
+      let w = 0, c = words[0].length, del = true;
+      tw.textContent = words[0];
       const type = () => {
         const word = words[w];
         c += del ? -1 : 1;
@@ -125,7 +126,7 @@
         else if (del && c === 0) { del = false; w = (w + 1) % words.length; speed = 400; }
         setTimeout(type, speed);
       };
-      onReady(() => setTimeout(type, 300));
+      onReady(() => setTimeout(type, 1800));
     }
   }
 
