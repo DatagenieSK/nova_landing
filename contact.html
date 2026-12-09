@@ -170,6 +170,7 @@
                 <select id="cTopic" name="topic" required>
                   <option value="Event MIS & QR Ticketing">Event MIS &amp; QR Ticketing</option>
                   <option value="Web Development Project">Web Development Project</option>
+                  <option value="Careers — Operations Executive">Careers — Operations Executive</option>
                   <option value="Attendee Pass / Refund Support">Attendee Pass / Refund Support</option>
                   <option value="Grievance / Data Privacy">Grievance / Data Privacy</option>
                 </select>
@@ -231,8 +232,13 @@
 
       const params = new URLSearchParams(window.location.search);
       const plan = params.get('plan');
-      if (plan) {
-        const msg = document.getElementById('cMessage');
+      const role = params.get('role');
+      const topic = document.getElementById('cTopic');
+      const msg = document.getElementById('cMessage');
+      if (role === 'operations-executive') {
+        if (topic) topic.value = 'Careers — Operations Executive';
+        if (msg && !msg.value) msg.value = 'Applying for: Operations Executive\n';
+      } else if (plan) {
         if (msg && !msg.value) msg.value = 'Interested in plan: ' + plan + '\n';
       }
 

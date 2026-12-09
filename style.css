@@ -545,3 +545,91 @@ button { font: inherit; }
 @media (hover: none) {
   .btn-primary:hover, .btn-gold:hover { transform: none; }
 }
+
+/* ========================================= */
+/* HIRING POPUP                               */
+/* ========================================= */
+.hiring-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 34px 28px 28px;
+  border: 1px solid rgba(123, 15, 47, .14);
+  border-radius: 22px;
+  background: var(--bg-color);
+  color: var(--text-main);
+  box-shadow: 0 28px 70px rgba(17, 3, 7, .32);
+  text-align: center;
+  animation: chip-in .35s var(--ease);
+}
+.hiring-modal::backdrop {
+  background: rgba(17, 3, 7, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.hiring-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.hiring-close:hover {
+  background: rgba(123, 15, 47, .1);
+  color: var(--brand);
+}
+.hiring-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(123, 15, 47, .09);
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.hiring-modal h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+.hiring-modal p {
+  color: var(--text-muted);
+  font-size: .96rem;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+.hiring-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.hiring-actions .btn {
+  width: 100%;
+  padding: 14px 28px;
+}
+.hiring-later {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: .9rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.hiring-later:hover {
+  color: var(--brand);
+}
