@@ -394,35 +394,4 @@
     setTimeout(tryFinish, MIN);
     setTimeout(finish, MAX);
   }
-
-  /* ------------------------------------------------ */
-  /* 11. Hiring popup                                  */
-  /* ------------------------------------------------ */
-  const hiringModal = $('#hiringModal');
-  if (hiringModal) {
-    const closeHiring = () => {
-      if (typeof hiringModal.close === 'function' && hiringModal.open) hiringModal.close();
-      else hiringModal.removeAttribute('open');
-      try { sessionStorage.setItem('novaHiringSeen', '1'); } catch (e) {}
-    };
-    $('#hiringClose')?.addEventListener('click', closeHiring);
-    $('#hiringLater')?.addEventListener('click', closeHiring);
-    $('#hiringApply')?.addEventListener('click', () => {
-      try { sessionStorage.setItem('novaHiringSeen', '1'); } catch (e) {}
-    });
-    hiringModal.addEventListener('click', e => { if (e.target === hiringModal) closeHiring(); });
-    hiringModal.addEventListener('cancel', () => {
-      try { sessionStorage.setItem('novaHiringSeen', '1'); } catch (e) {}
-    });
-
-    let seen = false;
-    try { seen = Boolean(sessionStorage.getItem('novaHiringSeen')); } catch (e) {}
-    if (!seen) {
-      onReady(() => setTimeout(() => {
-        if (hiringModal.open) return;
-        if (typeof hiringModal.showModal === 'function') hiringModal.showModal();
-        else hiringModal.setAttribute('open', '');
-      }, 1000));
-    }
-  }
 })();
