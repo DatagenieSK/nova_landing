@@ -110,7 +110,7 @@
   /* 4. Typewriter                                     */
   /* ------------------------------------------------ */
   const tw = $('#typewriter');
-  const words = ['Activity Tracking.', 'VIP Logistics.', 'Travel & Hotel Desk.', 'Secure QR Entry.', 'Live MIS Analytics.'];
+  const words = ['Activity Tracking.', 'Offline Gate Scanning.', 'Ticketing & GST Invoices.', 'Sponsor Engagement.', 'Travel & Hotel Desk.'];
   if (tw) {
     if (reduce) {
       tw.textContent = words[0];
