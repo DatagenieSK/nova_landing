@@ -544,4 +544,22 @@ button { font: inherit; }
 }
 @media (hover: none) {
   .btn-primary:hover, .btn-gold:hover { transform: none; }
+}/* Event operations positioning */
+.hero-subtitle { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.35; margin-bottom: 20px; }
+.hero-details { max-width: 48ch; margin-top: 18px; color: var(--text-muted); font-size: .9rem; }
+.hero-details a { color: var(--brand); text-underline-offset: 4px; }
+.operations-summary { padding: 72px 0; background: var(--soft); border-block: 1px solid var(--border-soft); }
+.operations-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-bottom: 36px; }
+.operations-intro h2 { font-size: clamp(2rem, 3.4vw, 3rem); max-width: 16ch; }
+.operations-intro p { max-width: 54ch; color: var(--text-muted); }
+.operations-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.operations-columns article { border-top: 3px solid var(--brand); padding-top: 24px; }
+.operations-columns h3 { font-size: 1.4rem; margin-bottom: 14px; }
+.operations-columns p { color: var(--text-muted); margin-bottom: 18px; }
+.operations-columns a { color: var(--brand); font-weight: 600; text-underline-offset: 5px; }
+#guest-logistics { scroll-margin-top: 110px; }
+@media (max-width: 767px) {
+  .operations-summary { padding: 48px 0; }
+  .operations-intro, .operations-columns { grid-template-columns: 1fr; gap: 28px; }
+  .operations-intro { margin-bottom: 28px; }
 }
