@@ -4,11 +4,34 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
-  color: #236246;
+  color: #785b1c;
   font-size: .85rem;
   font-weight: 600;
 }
 .holiday-greeting svg { width: 32px; height: 32px; flex: none; }
+.new-year-fireworks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.new-year-firework { position: absolute; width: 0; height: 0; }
+.new-year-firework i {
+  position: absolute;
+  width: 7px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  animation: new-year-burst 2s ease-out both;
+}
+@keyframes new-year-burst {
+  0% { transform: translate(0, 0) rotate(var(--angle)) scale(.3); opacity: 0; }
+  18% { opacity: .38; }
+  60% { transform: translate(var(--x), var(--y)) rotate(var(--angle)) scale(1); opacity: .28; }
+  100% { transform: translate(var(--fall-x), var(--fall-y)) rotate(var(--angle)) scale(.35); opacity: 0; }
+}
+.new-year-spark { animation: new-year-welcome 1.6s ease-out 1; }
+@keyframes new-year-welcome {
+  0% { transform: scale(.65) rotate(-25deg); opacity: .25; }
+  65% { transform: scale(1.12) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
 .holiday-snow {
   position: fixed;
   inset: 0;
@@ -44,11 +67,11 @@
   gap: 8px;
   min-height: 44px;
   padding: 9px 14px;
-  border: 1px solid #d6e3db;
+  border: 1px solid #e7dcc0;
   border-radius: 24px;
   background: #fff;
-  color: #236246;
-  box-shadow: 0 3px 16px #143a2514;
+  color: #785b1c;
+  box-shadow: 0 3px 16px #785b1c14;
   font: 600 .78rem var(--sans);
   cursor: pointer;
 }
@@ -72,17 +95,21 @@
 }
 .holiday-brush-hint {
   display: block;
-  color: #587263;
+  color: #76664a;
   font-size: .72rem;
   font-weight: 400;
   margin-top: 2px;
 }
 @media (max-width: 991px) {
+  .new-year-firework i { width: 5px; height: 2px; }
   .holiday-greeting { justify-content: center; }
   .holiday-toggle { bottom: 12px; left: 12px; }
   .holiday-flake:nth-child(n + 15) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .new-year-fireworks { display: none; }
+  .new-year-firework i { animation: none; }
+  .new-year-spark { animation: none; }
   .holiday-snow, .holiday-toggle, .holiday-snowcap, .holiday-snow-debris, .holiday-brush-hint { display: none; }
   .holiday-flake { animation: none; }
 }

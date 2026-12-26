@@ -21,7 +21,7 @@
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'holiday-toggle';
-  toggle.setAttribute('aria-label', 'Christmas snowfall');
+  toggle.setAttribute('aria-label', 'New Year effects');
   let enabled = true;
   try { enabled = sessionStorage.getItem('novaSnow') !== 'off'; } catch (_) {}
 
@@ -29,7 +29,7 @@
     const active = enabled && !motion.matches;
     snow.classList.toggle('is-paused', !active || document.hidden);
     toggle.setAttribute('aria-pressed', String(active));
-    toggle.textContent = active ? '❄ Snow on' : '❄ Snow off';
+    toggle.textContent = active ? '✦ Effects on' : '✦ Effects off';
     toggle.hidden = motion.matches;
   }
   toggle.addEventListener('click', () => {
